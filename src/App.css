@@ -1,0 +1,137 @@
+:root {
+  --accent: #C8102E;
+  --fond: #F6F4EF;
+  --encre: #17181C;
+  --gris: #5A5D66;
+  --bordure: #E3DED3;
+}
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--fond);
+  display: flex;
+  flex-direction: column;
+}
+
+/* En-tête */
+.header { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px; }
+.logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; }
+.logo span { color: var(--accent); }
+.pastille {
+  display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
+  padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--bordure);
+}
+
+/* Contenu */
+.contenu { flex: 1; padding: 8px 20px 100px; }
+.pile { display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; }
+h1 { font-size: 30px; line-height: 1.15; }
+.h1-section { font-size: 26px; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; font-family: Inter, sans-serif; font-weight: 600; }
+p { margin: 0; line-height: 1.5; font-size: 14px; }
+.sous-titre { margin-top: 6px; color: var(--gris); font-size: 15px; }
+.petit { font-size: 13px; line-height: 1.4; color: var(--gris); }
+.titre-groupe { margin-bottom: -4px; }
+
+/* Cartes */
+.carte {
+  background: #fff; border: 1px solid var(--bordure); border-radius: 16px;
+  padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+/* Carte de progression */
+.carte-progression {
+  background: var(--encre); color: #fff; border-radius: 20px; padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.carte-progression p, .carte-progression span { color: #D6D3CC; font-size: 14px; }
+.ligne-entre { display: flex; justify-content: space-between; align-items: baseline; }
+.barre { height: 8px; border-radius: 999px; background: var(--bordure); overflow: hidden; }
+.barre-sombre { background: #3A3B42; }
+.barre-remplie { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
+.bouton-clair {
+  align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; padding: 0 18px; border: none; border-radius: 12px;
+  background: #fff; color: var(--encre); font-size: 15px; font-weight: 600; cursor: pointer;
+}
+
+/* Tuiles */
+.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tuile {
+  text-align: left; background: #fff; border: 1px solid var(--bordure); border-radius: 16px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; color: var(--encre);
+  font-size: 15px; text-decoration: none;
+}
+.tuile:hover, .etape:hover { border-color: var(--gris); }
+.icone-accent { color: var(--accent); display: flex; }
+
+/* Liste des démarches */
+.liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.etape {
+  display: flex; gap: 4px; align-items: center; background: #fff; border: 1px solid var(--bordure);
+  border-radius: 16px; padding: 4px 8px 4px 6px;
+}
+.case {
+  flex: none; width: 44px; height: 44px; border: none; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: #fff; padding: 0;
+}
+.case::before {
+  content: ''; position: absolute; width: 24px; height: 24px; border-radius: 999px;
+  border: 2px solid #8C877C; box-sizing: border-box;
+}
+.case { position: relative; }
+.case svg { position: relative; }
+.etape-faite .case::before { background: var(--accent); border-color: var(--accent); }
+.etape-lien {
+  flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 0; min-width: 0;
+  color: var(--encre); text-decoration: none; font-size: 15px;
+}
+.etape-textes { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.etape-faite strong { color: var(--gris); text-decoration: line-through; }
+.chevron { color: var(--gris); display: flex; }
+
+/* Page de détail */
+.statut {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: #EDEAE3; color: var(--gris); margin-bottom: 8px;
+}
+.statut-fait { background: #FBE7EA; color: #9E0C24; }
+.h2-carte { font-size: 16px; margin-bottom: 4px; }
+.puces, .numeros { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; }
+.lien-officiel {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff; border: 1px solid var(--bordure); border-radius: 16px; padding: 16px;
+  color: var(--encre); text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.4;
+}
+.lien-officiel:hover { border-color: var(--gris); }
+.bouton-principal {
+  min-height: 52px; border: none; border-radius: 14px; background: var(--accent); color: #fff;
+  font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 8px; text-decoration: none;
+}
+.bouton-fait { background: var(--encre); }
+
+.lien-retour {
+  align-self: flex-start; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 0; border: none; background: none; color: var(--gris); font-size: 14px; cursor: pointer;
+}
+
+/* Barre de navigation du bas */
+.nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #fff; border-top: 1px solid var(--bordure); padding: 6px 4px 14px;
+}
+.onglet {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 52px; border: none; background: none; cursor: pointer;
+  font-size: 11px; font-weight: 600; color: var(--gris); text-decoration: none;
+}
+.onglet.active { color: var(--accent); }
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
